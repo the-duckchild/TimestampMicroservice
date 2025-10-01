@@ -28,7 +28,7 @@ app.get("/api/:date?", function (req, res) {
  if (!submittedDate) {
     returnedDate = new Date();
   } else {
-    // Check if it's a number (Unix timestamp)
+
     if (!isNaN(submittedDate)) {
       returnedDate = new Date(parseInt(submittedDate));
     } else {
