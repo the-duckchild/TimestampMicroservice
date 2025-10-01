@@ -25,19 +25,24 @@ app.get("/api/:date?", function (req, res) {
   let returnedDate;
   let responseObject = {};
 
-  if (!submittedDate) {
+ if (!submittedDate) {
     returnedDate = new Date();
   } else {
-    returnedDate = new Date(submittedDate);
+    // Check if it's a number (Unix timestamp)
+    if (!isNaN(submittedDate)) {
+      returnedDate = new Date(parseInt(submittedDate));
+    } else {
+      returnedDate = new Date(submittedDate);
+    }
   }
 
-  if (returnedDate === "Invalid Date"){
+  if (returnedDate.toString() === "Invalid Date"){
     responseObject = { error : "Invalid Date" }
   }
 
-  else responseObject = { unix : returnedDate, utc: returnedDate }
+  else responseObject = { unix : returnedDate.getTime() , utc: returnedDate.toUTCString() }
 
-  console.log(returnedDate);
+ 
   res.json(responseObject);
 });
 
